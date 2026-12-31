@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="../../stationeers-testkit/StationeersTestKit.props" />
+
+	<ItemGroup>
+		<Compile Include="../../stationeers-modkit/src/Storage/AtomicFileHelper.cs" Link="ModKit/AtomicFileHelper.cs" />
+		<Compile Include="../src/Security/IpAddressHelper.cs" Link="MediaKit/IpAddressHelper.cs" />
+		<Compile Include="../src/Security/PublicUrlValidator.cs" Link="MediaKit/PublicUrlValidator.cs" />
+		<Compile Include="../src/Security/ClientAccessList.cs" Link="MediaKit/ClientAccessList.cs" />
+		<Compile Include="../src/Storage/ContentAddressedDiskCache.cs" Link="MediaKit/ContentAddressedDiskCache.cs" />
+		<Compile Include="../src/Http/SafeHttpRedirectRunner.cs" Link="MediaKit/SafeHttpRedirectRunner.cs" />
+		<Compile Include="../src/Audio/PcmRingBuffer.cs" Link="MediaKit/PcmRingBuffer.cs" />
+	</ItemGroup>
+</Project>

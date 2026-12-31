@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>HTTP | Stationeers Media Kit</title>
+	<meta name="description" content="API reference for HTTP in Stationeers Media Kit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers Media Kit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./audio.html">Audio</a></li>
+					<li><a href="./http.html" aria-current="page">HTTP</a></li>
+					<li><a href="./native.html">Native</a></li>
+					<li><a href="./networking.html">Networking</a></li>
+					<li><a href="./security.html">Security</a></li>
+					<li><a href="./storage.html">Storage</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#http-step-result">HttpStepResult</a></li>
+				<li><a href="#safe-download-result">SafeDownloadResult</a></li>
+				<li><a href="#safe-http-downloader">SafeHttpDownloader</a></li>
+				<li><a href="#safe-http-redirect-runner">SafeHttpRedirectRunner</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">HTTP</h1>
+				<p class="lead">Public API types in Http (4 types).</p>
+			</section>
+			<section>
+				<h2 id="http-step-result"><code>HttpStepResult</code></h2>
+				<p class="decl">public readonly struct HttpStepResult &middot; Stationeers.MediaKit &middot; src/Http/SafeHttpRedirectRunner.cs</p>
+				<p>Single HTTP fetch step returned by an underlying transport to <code>SafeHttpRedirectRunner</code>.</p>
+				<div tabindex="0" role="region" aria-labelledby="http-step-result-members" class="table-wrapper">
+					<table>
+						<caption id="http-step-result-members">HttpStepResult Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public bool Ok { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> when the request completed with a non-empty payload.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public byte[] Bytes { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Downloaded raw bytes when <code>Ok</code> is <code>true</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Error { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">User-facing error message when the step failed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string RedirectLocation { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Raw <code>Location</code> header value when the server responded with a 3xx redirect.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public HttpStepResult(bool ok, byte[] bytes, string error, string redirectLocation)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates an HTTP step result.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static HttpStepResult Success(byte[] bytes)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a successful payload step.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static HttpStepResult Failure(string error)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a failed step with <code>error</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static HttpStepResult Redirect(string location)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a redirect step targeting <code>location</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="safe-download-result"><code>SafeDownloadResult</code></h2>
+				<p class="decl">public readonly struct SafeDownloadResult &middot; Stationeers.MediaKit &middot; src/Http/SafeHttpRedirectRunner.cs</p>
+				<p>Final outcome of a validated HTTP download.</p>
+				<div tabindex="0" role="region" aria-labelledby="safe-download-result-members" class="table-wrapper">
+					<table>
+						<caption id="safe-download-result-members">SafeDownloadResult Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public bool Ok { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> when the download succeeded.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public byte[] Bytes { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Downloaded bytes when <code>Ok</code> is <code>true</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Error { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">User-facing error message when <code>Ok</code> is <code>false</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public SafeDownloadResult(bool ok, byte[] bytes, string error)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a download outcome.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="safe-http-downloader"><code>SafeHttpDownloader</code></h2>
+				<p class="decl">public static class SafeHttpDownloader &middot; Stationeers.MediaKit &middot; src/Http/SafeHttpDownloader.cs</p>
+				<p>Downloads remote HTTP/HTTPS bytes via <code>UnityWebRequest</code> with manual redirect handling, per-hop SSRF + DNS revalidation through <code>PublicUrlValidator</code>, and streaming byte-cap aborts.</p>
+				<div tabindex="0" role="region" aria-labelledby="safe-http-downloader-members" class="table-wrapper">
+					<table>
+						<caption id="safe-http-downloader-members">SafeHttpDownloader Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static async UniTask&lt;SafeDownloadResult&gt; DownloadBytesAsync( string initialUrl, int maxBytes, int timeoutSeconds = 15, int maxRedirects = SafeHttpRedirectRunner.DefaultMaxRedirects, string allowedDomains = null, string blockedDomains = null, string tooLargeLabel = &quot;File&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Downloads raw bytes from <code>initialUrl</code> enforcing <code>maxBytes</code> and SSRF rules on every redirect hop.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static async UniTask&lt;(bool ok, string text, string error)&gt; DownloadTextAsync( string initialUrl, int maxBytes = 64 * 1024, int timeoutSeconds = 8, int maxRedirects = SafeHttpRedirectRunner.DefaultMaxRedirects, string allowedDomains = null, string blockedDomains = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Downloads a UTF-8 text response (such as an <code>.m3u</code> or <code>.pls</code> playlist) with SSRF redirect revalidation.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="safe-http-redirect-runner"><code>SafeHttpRedirectRunner</code></h2>
+				<p class="decl">public static class SafeHttpRedirectRunner &middot; Stationeers.MediaKit &middot; src/Http/SafeHttpRedirectRunner.cs</p>
+				<p>Pure C# SSRF-revalidating HTTP redirect loop reusable by both Unity <code>UnityWebRequest</code> transports and unit tests.</p>
+				<div tabindex="0" role="region" aria-labelledby="safe-http-redirect-runner-members" class="table-wrapper">
+					<table>
+						<caption id="safe-http-redirect-runner-members">SafeHttpRedirectRunner Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public const int DefaultMaxRedirects = 3</code></td>
+								<td data-label="Kind">Constant</td>
+								<td data-label="Summary">Default maximum number of redirect hops permitted per download.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool IsRedirectStatusCode(long statusCode)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> for HTTP 301, 302, 303, 307, and 308 redirect status codes.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static async Task&lt;SafeDownloadResult&gt; ExecuteAsync( string initialUrl, Func&lt;string, Task&lt;(bool valid, Uri uri, string error)&gt;&gt; validateUrl, Func&lt;Uri, Task&lt;HttpStepResult&gt;&gt; sendStep, int maxRedirects = DefaultMaxRedirects )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Executes <code>sendStep</code> while validating the initial URL and every redirect target through <code>validateUrl</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers Media Kit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

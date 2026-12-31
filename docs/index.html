@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Overview | Stationeers Media Kit</title>
+	<meta name="description" content="Shared source-only library for Stationeers mods handling remote media downloads, live streams, client access lists, native codec DLL extraction, content-addressed disk caches, and Passive Speaker acoustics.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers Media Kit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html" aria-current="page">Overview</a></li>
+					<li><a href="./audio.html">Audio</a></li>
+					<li><a href="./http.html">HTTP</a></li>
+					<li><a href="./native.html">Native</a></li>
+					<li><a href="./networking.html">Networking</a></li>
+					<li><a href="./security.html">Security</a></li>
+					<li><a href="./storage.html">Storage</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#api-modules">API modules</a></li>
+				<li><a href="#features">Features</a></li>
+				<li><a href="#usage">Usage</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Stationeers Media Kit</h1>
+				<p class="lead">Shared source-only library for Stationeers mods handling remote media downloads, live streams, client access lists, native codec DLL extraction, content-addressed disk caches, and Passive Speaker acoustics.</p>
+			</section>
+			<section>
+				<h2 id="api-modules">API modules</h2>
+				<div tabindex="0" role="region" aria-labelledby="modules-caption" class="table-wrapper">
+					<table>
+						<caption id="modules-caption">Public types in Stationeers Media Kit</caption>
+						<thead><tr><th scope="col">Module</th><th scope="col">Type</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Module"><a href="./audio.html">Audio</a></td>
+								<td data-label="Type"><a href="./audio.html#pcm-ring-buffer"><code>PcmRingBuffer</code></a></td>
+								<td data-label="Summary">Thread-safe circular float PCM buffer supporting a single background decoder writer and either independent per-voice cursors (<code>Read</code>) or sample-locked multi-speaker DSP mix blocks (<code>ReadSharedStereoBlock</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./audio.html">Audio</a></td>
+								<td data-label="Type"><a href="./audio.html#speaker-acoustics-helper"><code>SpeakerAcousticsHelper</code></a></td>
+								<td data-label="Summary">Shared 3D <code>AudioSource</code> / <code>AudioLowPassFilter</code> creation, proximity checks, and acoustic evaluation wrappers for <code>PassiveSpeaker</code> voices.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./http.html">HTTP</a></td>
+								<td data-label="Type"><a href="./http.html#http-step-result"><code>HttpStepResult</code></a></td>
+								<td data-label="Summary">Single HTTP fetch step returned by an underlying transport to <code>SafeHttpRedirectRunner</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./http.html">HTTP</a></td>
+								<td data-label="Type"><a href="./http.html#safe-download-result"><code>SafeDownloadResult</code></a></td>
+								<td data-label="Summary">Final outcome of a validated HTTP download.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./http.html">HTTP</a></td>
+								<td data-label="Type"><a href="./http.html#safe-http-downloader"><code>SafeHttpDownloader</code></a></td>
+								<td data-label="Summary">Downloads remote HTTP/HTTPS bytes via <code>UnityWebRequest</code> with manual redirect handling, per-hop SSRF + DNS revalidation through <code>PublicUrlValidator</code>, and streaming byte-cap aborts.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./http.html">HTTP</a></td>
+								<td data-label="Type"><a href="./http.html#safe-http-redirect-runner"><code>SafeHttpRedirectRunner</code></a></td>
+								<td data-label="Summary">Pure C# SSRF-revalidating HTTP redirect loop reusable by both Unity <code>UnityWebRequest</code> transports and unit tests.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./native.html">Native</a></td>
+								<td data-label="Type"><a href="./native.html#native-codec-loader"><code>NativeCodecLoader</code></a></td>
+								<td data-label="Summary">Once-per-process thread-safe loader for an embedded native codec DLL bundle (such as FFmpeg or libwebp), optionally extracting an accompanying licence notice beside the cached DLLs.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./native.html">Native</a></td>
+								<td data-label="Type"><a href="./native.html#native-dll-loader"><code>NativeDllLoader</code></a></td>
+								<td data-label="Summary">Extracts embedded Windows x64 native DLLs (raw or gzip-compressed) into a versioned cache directory using atomic file moves and loads them in dependency order via <code>LoadLibraryW</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./networking.html">Networking</a></td>
+								<td data-label="Type"><a href="./networking.html#stream-policy-message-base"><code>StreamPolicyMessageBase</code></a></td>
+								<td data-label="Summary">Shared base for server-to-client stream policy messages carrying <code>StreamPolicyMode</code> and bounded comma-separated domain allowlist/denylist strings.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#access-entry"><code>AccessEntry</code></a></td>
+								<td data-label="Summary">Single persisted entry in a whitelist or blacklist XML file.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#access-entry-type"><code>AccessEntryType</code></a></td>
+								<td data-label="Summary">Discriminator for entries in a media whitelist or blacklist XML file.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#access-list-document"><code>AccessListDocument</code></a></td>
+								<td data-label="Summary">Canonical XML root document persisted by <code>ClientAccessList</code>. Uses root name <code>UploadAccessList</code> for full backwards compatibility with Signage XML files.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#client-access-list"><code>ClientAccessList</code></a></td>
+								<td data-label="Summary">Thread-safe, XML-backed allow/deny list matching clients by Steam 64-bit ClientID, exact IPv4/IPv6 address, or pre-parsed CIDR subnet range. Loads both <code>&lt;UploadAccessList&gt;</code> and legacy <code>&lt;ClientAccessList&gt;</code> XML schemas transparently.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#client-ip-resolver"><code>ClientIpResolver</code></a></td>
+								<td data-label="Summary">Resolves the remote IP address of a connected multiplayer <code>Client</code> via RakNet GUID lookup, falling back to <code>Client.address</code> when populated.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#ip-address-helper"><code>IpAddressHelper</code></a></td>
+								<td data-label="Summary">Shared IPv4/IPv6 normalisation, bracket/port stripping, strict IP parsing, and canonical CIDR parsing and prefix matching utilities.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#legacy-client-access-list-xml"><code>LegacyClientAccessListXml</code></a></td>
+								<td data-label="Summary">Legacy XML envelope (<code>&lt;ClientAccessList&gt;</code>) still accepted on <code>ClientAccessList.Load</code> so existing Cozy Living whitelist and blacklist files migrate transparently without data loss.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#media-access-command-descriptor"><code>MediaAccessCommandDescriptor</code></a></td>
+								<td data-label="Summary">Configuration descriptor binding a <code>MediaAccessListCommand</code> to a mod&#39;s whitelist, blacklist, mode setting, and policy broadcast hook.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#media-access-list-command"><code>MediaAccessListCommand</code></a></td>
+								<td data-label="Summary">Reusable host/single-player Stationeers console command for managing media access modes and XML-backed whitelist/blacklist entries with online/offline player lookup and RakNet IP resolution.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#public-url-validator"><code>PublicUrlValidator</code></a></td>
+								<td data-label="Summary">Pure URL safety validation (HTTP/HTTPS only, SSRF private/LAN/loopback/IPv4-mapped-IPv6/DNS blocking, domain allow/denylist filtering) and <code>.m3u</code>/<code>.pls</code> playlist parsing.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#server-policy-config"><code>ServerPolicyConfig</code></a></td>
+								<td data-label="Summary">Reusable BepInEx configuration and server-synced custom-URL policy store with paired <code>ClientAccessList</code> XML whitelist/blacklist files and RakNet/IPv4/IPv6 IP resolution.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#server-policy-descriptor"><code>ServerPolicyDescriptor</code></a></td>
+								<td data-label="Summary">Declarative configuration descriptor for a <code>ServerPolicyConfig</code> streaming subsystem.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./security.html">Security</a></td>
+								<td data-label="Type"><a href="./security.html#stream-policy-mode"><code>StreamPolicyMode</code></a></td>
+								<td data-label="Summary">Server policy modes governing remote media streaming and custom URL permissions.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./storage.html">Storage</a></td>
+								<td data-label="Type"><a href="./storage.html#content-addressed-disk-cache"><code>ContentAddressedDiskCache</code></a></td>
+								<td data-label="Summary">Thread-safe SHA-256 content-addressed disk cache backed by <code>AtomicFileHelper.WriteAtomicBytes</code> and LRU eviction.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="features">Features</h2>
+				<ul>
+					<li><strong>Security and Access Control (<code>src/Security/</code>):</strong></li>
+					<li><code>IpAddressHelper</code>: IPv4-mapped IPv6 normalisation, bracket/port stripping, strict IP parsing, and canonical CIDR subnet matching.</li>
+					<li><code>PublicUrlValidator</code>: HTTP/HTTPS validation, SSRF private/loopback/link-local/DNS blocking, domain allow/denylists, and <code>.m3u</code>/<code>.pls</code> playlist extraction.</li>
+					<li><code>ClientAccessList</code>: Thread-safe XML-backed ClientID/IP/CIDR allow/deny list with dual-schema loading (<code>&lt;UploadAccessList&gt;</code> and legacy <code>&lt;ClientAccessList&gt;</code>).</li>
+					<li><code>ClientIpResolver</code>: Remote IP resolution via RakNet GUID lookup with <code>Client.address</code> fallback.</li>
+					<li><code>ServerPolicyConfig</code> and <code>ServerPolicyDescriptor</code>: BepInEx config + server-synced policy store with paired whitelist/blacklist XML files.</li>
+					<li><code>MediaAccessListCommand</code>: Reusable Stationeers console command for live mode, whitelist, blacklist, and reload administration.</li>
+					<li><strong>Networking (<code>src/Networking/</code>):</strong></li>
+					<li><code>StreamPolicyMessageBase</code>: Bounded <code>INetworkMessage</code> base replicating stream policy mode and domain filters.</li>
+					<li><strong>HTTP (<code>src/Http/</code>):</strong></li>
+					<li><code>SafeHttpDownloader</code>: SSRF-revalidating redirect loop over <code>UnityWebRequest</code> with byte-cap aborts and a testable pure redirect runner.</li>
+					<li><strong>Storage (<code>src/Storage/</code>):</strong></li>
+					<li><code>ContentAddressedDiskCache</code>: Thread-safe SHA-256 hex content-addressed disk cache with atomic writes and LRU eviction.</li>
+					<li><strong>Native Codecs (<code>src/Native/</code>):</strong></li>
+					<li><code>NativeDllLoader</code>: Atomic embedded Windows x64 DLL extraction (raw or gzip) and <code>LoadLibraryW</code> dependency loading.</li>
+					<li><code>NativeCodecLoader</code>: Once-per-process thread-safe native codec bundle loader with optional sidecar licence extraction.</li>
+					<li><strong>Audio (<code>src/Audio/</code>):</strong></li>
+					<li><code>PcmRingBuffer</code>: Thread-safe circular float PCM buffer supporting independent voice cursors and sample-locked multi-speaker stereo blocks.</li>
+					<li><code>SpeakerAcousticsHelper</code>: 3D <code>AudioSource</code> / <code>AudioLowPassFilter</code> creation, proximity checks, and acoustic evaluation for <code>PassiveSpeaker</code> voices.</li>
+				</ul>
+				<h2 id="usage">Usage</h2>
+				<p>Import <code>StationeersModKit.props</code> followed by <code>StationeersMediaKit.props</code> in your mod <code>.csproj</code>:</p>
+<pre><code>&lt;Import Project=&quot;../stationeers-modkit/StationeersModKit.props&quot; /&gt;
+&lt;Import Project=&quot;../stationeers-mediakit/StationeersMediaKit.props&quot; /&gt;
+</code></pre>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers Media Kit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

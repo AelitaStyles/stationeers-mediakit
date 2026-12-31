@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Security | Stationeers Media Kit</title>
+	<meta name="description" content="API reference for Security in Stationeers Media Kit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers Media Kit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./audio.html">Audio</a></li>
+					<li><a href="./http.html">HTTP</a></li>
+					<li><a href="./native.html">Native</a></li>
+					<li><a href="./networking.html">Networking</a></li>
+					<li><a href="./security.html" aria-current="page">Security</a></li>
+					<li><a href="./storage.html">Storage</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#access-entry">AccessEntry</a></li>
+				<li><a href="#access-entry-type">AccessEntryType</a></li>
+				<li><a href="#access-list-document">AccessListDocument</a></li>
+				<li><a href="#client-access-list">ClientAccessList</a></li>
+				<li><a href="#client-ip-resolver">ClientIpResolver</a></li>
+				<li><a href="#ip-address-helper">IpAddressHelper</a></li>
+				<li><a href="#legacy-client-access-list-xml">LegacyClientAccessListXml</a></li>
+				<li><a href="#media-access-command-descriptor">MediaAccessCommandDescriptor</a></li>
+				<li><a href="#media-access-list-command">MediaAccessListCommand</a></li>
+				<li><a href="#public-url-validator">PublicUrlValidator</a></li>
+				<li><a href="#server-policy-config">ServerPolicyConfig</a></li>
+				<li><a href="#server-policy-descriptor">ServerPolicyDescriptor</a></li>
+				<li><a href="#stream-policy-mode">StreamPolicyMode</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Security</h1>
+				<p class="lead">Public API types in Security (13 types).</p>
+			</section>
+			<section>
+				<h2 id="access-entry"><code>AccessEntry</code></h2>
+				<p class="decl">public sealed class AccessEntry &middot; Stationeers.MediaKit &middot; src/Security/ClientAccessList.cs</p>
+				<p>Single persisted entry in a whitelist or blacklist XML file.</p>
+				<div tabindex="0" role="region" aria-labelledby="access-entry-members" class="table-wrapper">
+					<table>
+						<caption id="access-entry-members">AccessEntry Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public AccessEntryType Type { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Type of identifier matched by this entry.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Value { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Canonical ClientID, IP address, or CIDR string.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Username { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional display username recorded for offline removal and inspection.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool ShouldSerializeUsername()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Controls XML serialisation so blank usernames are omitted.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="access-entry-type"><code>AccessEntryType</code></h2>
+				<p class="decl">public enum AccessEntryType &middot; Stationeers.MediaKit &middot; src/Security/ClientAccessList.cs</p>
+				<p>Discriminator for entries in a media whitelist or blacklist XML file.</p>
+				<div tabindex="0" role="region" aria-labelledby="access-entry-type-members" class="table-wrapper">
+					<table>
+						<caption id="access-entry-type-members">AccessEntryType Values</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>ClientId = 0</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Steam 64-bit / Stationeers client identifier.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Ip = 1</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Exact IPv4 or IPv6 address.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Cidr = 2</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">IPv4 or IPv6 CIDR subnet range.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="access-list-document"><code>AccessListDocument</code></h2>
+				<p class="decl">public sealed class AccessListDocument &middot; Stationeers.MediaKit &middot; src/Security/ClientAccessList.cs</p>
+				<p>Canonical XML root document persisted by <code>ClientAccessList</code>. Uses root name <code>UploadAccessList</code> for full backwards compatibility with Signage XML files.</p>
+				<div tabindex="0" role="region" aria-labelledby="access-list-document-members" class="table-wrapper">
+					<table>
+						<caption id="access-list-document-members">AccessListDocument Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public List&lt;AccessEntry&gt; Entries { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Persisted access entries.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="client-access-list"><code>ClientAccessList</code></h2>
+				<p class="decl">public sealed class ClientAccessList &middot; Stationeers.MediaKit &middot; src/Security/ClientAccessList.cs</p>
+				<p>Thread-safe, XML-backed allow/deny list matching clients by Steam 64-bit ClientID, exact IPv4/IPv6 address, or pre-parsed CIDR subnet range. Loads both <code>&lt;UploadAccessList&gt;</code> and legacy <code>&lt;ClientAccessList&gt;</code> XML schemas transparently.</p>
+				<div tabindex="0" role="region" aria-labelledby="client-access-list-members" class="table-wrapper">
+					<table>
+						<caption id="client-access-list-members">ClientAccessList Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public List&lt;AccessEntry&gt; GetEntriesSnapshot()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns a thread-safe snapshot copy of all entries currently in this list.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool Matches(ulong clientId, IPAddress ip)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> when <code>clientId</code> or <code>ip</code> matches any entry.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool AddEntry(string raw, string username = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Parses a literal ClientID, IP, or CIDR string and adds it to the list.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool AddClientId(ulong clientId, string username = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds a ClientID entry; returns <code>true</code> if newly added.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool AddIp(IPAddress ip, string username = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds an IPv4 or IPv6 address entry; returns <code>true</code> if newly added.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool AddCidr(string cidrInput, string username = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds an IPv4 or IPv6 CIDR range entry; returns <code>true</code> if newly added.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int RemoveClientId(ulong clientId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes all entries matching <code>clientId</code> and returns the count removed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int RemoveIp(IPAddress ip)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes all entries matching <code>ip</code> and returns the count removed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int RemoveCidr(string cidrInput)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes all entries matching <code>cidrInput</code> and returns the count removed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int RemoveByUsername(string username)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes all entries tagged with <code>username</code> (case-insensitive).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int RemovePlayer(string username, ulong clientId, IPAddress ip)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Removes all entries matching any of <code>username</code>, <code>clientId</code>, or <code>ip</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Clear()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears all entries in memory.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool Load(string filePath, bool createIfMissing = false, Action&lt;string&gt; onWarning = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Loads entries from <code>filePath</code>, accepting both <code>&lt;UploadAccessList&gt;</code> and legacy <code>&lt;ClientAccessList&gt;</code> XML roots. Optionally creates an empty file when missing.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool Save(string filePath, Action&lt;string&gt; onWarning = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Atomically persists all entries to <code>filePath</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void EnsureFileExists(string filePath, Action&lt;string&gt; onWarning = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates an empty template XML file on disk if missing so server admins can edit it.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryParseLiteralTarget( string input, out AccessEntryType type, out string canonicalValue, out ulong clientId, out IPAddress ip )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Parses a raw target string as a CIDR range, strict IP address, or 64-bit ClientID. Returns <code>false</code> for usernames or invalid strings.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="client-ip-resolver"><code>ClientIpResolver</code></h2>
+				<p class="decl">public static class ClientIpResolver &middot; Stationeers.MediaKit &middot; src/Security/ClientIpResolver.cs</p>
+				<p>Resolves the remote IP address of a connected multiplayer <code>Client</code> via RakNet GUID lookup, falling back to <code>Client.address</code> when populated.</p>
+				<div tabindex="0" role="region" aria-labelledby="client-ip-resolver-members" class="table-wrapper">
+					<table>
+						<caption id="client-ip-resolver-members">ClientIpResolver Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryGetClientIp(Client client, out IPAddress ip, Action&lt;string&gt; logDebug = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Attempts to resolve the remote IP address of <code>client</code>. Steam P2P peers do not expose a raw IP and return <code>false</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryParseUsableIp(string raw, out IPAddress ip)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Parses a raw endpoint or IP string into a usable non-wildcard <code>IPAddress</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="ip-address-helper"><code>IpAddressHelper</code></h2>
+				<p class="decl">public static class IpAddressHelper &middot; Stationeers.MediaKit &middot; src/Security/IpAddressHelper.cs</p>
+				<p>Shared IPv4/IPv6 normalisation, bracket/port stripping, strict IP parsing, and canonical CIDR parsing and prefix matching utilities.</p>
+				<div tabindex="0" role="region" aria-labelledby="ip-address-helper-members" class="table-wrapper">
+					<table>
+						<caption id="ip-address-helper-members">IpAddressHelper Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static IPAddress NormaliseIp(IPAddress ip)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Unwraps IPv4-mapped IPv6 addresses (<code>::ffff:a.b.c.d</code>) to IPv4.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static string StripBrackets(string host)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Strips surrounding IPv6 square brackets (<code>[...]</code>) if present.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static string StripOptionalPort(string endpoint)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Strips an optional trailing <code>:port</code> from an IPv4 or bracketed IPv6 endpoint string.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryParseStrictIp(string input, out IPAddress address)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Parses an IPv4 or IPv6 address strictly (rejecting bare integer shorthands such as Steam IDs) and unwraps IPv4-mapped IPv6 addresses.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryParseCidr( string input, out IPAddress network, out int prefixLength, out string canonical )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Parses an IPv4 or IPv6 CIDR range (including IPv4-mapped IPv6 ranges with prefix &gt;= 96) and masks host bits into canonical form.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool MatchesPrefixBytes(byte[] networkBytes, byte[] candidateBytes, int prefixLength)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> when the leading <code>prefixLength</code> bits of both addresses match.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="legacy-client-access-list-xml"><code>LegacyClientAccessListXml</code></h2>
+				<p class="decl">public sealed class LegacyClientAccessListXml &middot; Stationeers.MediaKit &middot; src/Security/ClientAccessList.cs</p>
+				<p>Legacy XML envelope (<code>&lt;ClientAccessList&gt;</code>) still accepted on <code>ClientAccessList.Load</code> so existing Cozy Living whitelist and blacklist files migrate transparently without data loss.</p>
+				<div tabindex="0" role="region" aria-labelledby="legacy-client-access-list-xml-members" class="table-wrapper">
+					<table>
+						<caption id="legacy-client-access-list-xml-members">LegacyClientAccessListXml Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public List&lt;ulong&gt; SteamIds { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Legacy Steam 64-bit IDs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public List&lt;string&gt; IpRanges { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Legacy IPv4/IPv6 addresses or CIDR blocks.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="media-access-command-descriptor"><code>MediaAccessCommandDescriptor</code></h2>
+				<p class="decl">public sealed class MediaAccessCommandDescriptor &middot; Stationeers.MediaKit &middot; src/Security/MediaAccessListCommand.cs</p>
+				<p>Configuration descriptor binding a <code>MediaAccessListCommand</code> to a mod&#39;s whitelist, blacklist, mode setting, and policy broadcast hook.</p>
+				<div tabindex="0" role="region" aria-labelledby="media-access-command-descriptor-members" class="table-wrapper">
+					<table>
+						<caption id="media-access-command-descriptor-members">MediaAccessCommandDescriptor Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string CommandKey { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Console command name registered with <code>CommandLine</code> (e.g. <code>signage</code> or <code>cozy-radio</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string DisplayName { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Human-readable subsystem name shown in console output (e.g. <code>Signage</code> or <code>Cozy Radio</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ModeLabel { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Label for the policy mode setting (e.g. <code>CustomUploadMode</code> or <code>RadioMode</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Summary { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Short description for the command&#39;s help banner.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string[] ModeNames { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Valid lowercase mode tokens accepted by <code>&lt;cmd&gt; mode &lt;value&gt;</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;string&gt; GetModeName { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Returns the current configured mode name.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;string, string&gt; TrySetMode { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Attempts to parse and apply a mode token; returns <code>true</code> on success and outputs canonical name.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool, bool&gt; IsListActive { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Returns whether the whitelist (<code>true</code>) or blacklist (<code>false</code>) is currently active.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ClientAccessList Whitelist { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whitelist instance.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ClientAccessList Blacklist { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Blacklist instance.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; SaveWhitelist { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Saves the whitelist to disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; SaveBlacklist { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Saves the blacklist to disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; ReloadLists { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Reloads both lists from disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action OnPolicyChanged { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional callback invoked after any mode, list, or reload change to broadcast policies to clients.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; LogDebug { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional debug logger for RakNet IP resolution diagnostics.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static MediaAccessCommandDescriptor FromServerPolicy( string commandKey, string displayName, string modeLabel, ServerPolicyConfig policy, Action onPolicyChanged = null, Action&lt;string&gt; logDebug = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a descriptor bound directly to a <code>ServerPolicyConfig</code> instance.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="media-access-list-command"><code>MediaAccessListCommand</code></h2>
+				<p class="decl">public sealed class MediaAccessListCommand : CommandBase &middot; Stationeers.MediaKit &middot; src/Security/MediaAccessListCommand.cs</p>
+				<p>Reusable host/single-player Stationeers console command for managing media access modes and XML-backed whitelist/blacklist entries with online/offline player lookup and RakNet IP resolution.</p>
+				<div tabindex="0" role="region" aria-labelledby="media-access-list-command-members" class="table-wrapper">
+					<table>
+						<caption id="media-access-list-command-members">MediaAccessListCommand Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public MediaAccessListCommand(MediaAccessCommandDescriptor descriptor)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a console command bound to <code>descriptor</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override CommandScope Scope</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override bool IsLaunchCmd</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override string HelpText</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override string[] Arguments</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override IEnumerable&lt;string&gt; GetCompletions(int argIndex, string prefix)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override string Execute(string[] args)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="public-url-validator"><code>PublicUrlValidator</code></h2>
+				<p class="decl">public static class PublicUrlValidator &middot; Stationeers.MediaKit &middot; src/Security/PublicUrlValidator.cs</p>
+				<p>Pure URL safety validation (HTTP/HTTPS only, SSRF private/LAN/loopback/IPv4-mapped-IPv6/DNS blocking, domain allow/denylist filtering) and <code>.m3u</code>/<code>.pls</code> playlist parsing.</p>
+				<div tabindex="0" role="region" aria-labelledby="public-url-validator-members" class="table-wrapper">
+					<table>
+						<caption id="public-url-validator-members">PublicUrlValidator Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public const int MaxUrlLength = 512</code></td>
+								<td data-label="Kind">Constant</td>
+								<td data-label="Summary">Maximum allowed length for a remote media URL.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryValidateUrl( string rawUrl, string allowedDomains, string blockedDomains, out string normalizedUrl, out string error )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Validates that <code>rawUrl</code> is a public <code>http://</code> or <code>https://</code> URL matching optional comma-separated <code>allowedDomains</code> and <code>blockedDomains</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool TryValidateImportUrl( string url, out Uri uri, out string error, bool resolveDns = true )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Validates that an import URL uses HTTP/HTTPS, does not target a local/private host, and optionally resolves DNS to block private IP targets before a client request is issued.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool IsPlaylistUrl(string url)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> if <code>url</code> points at an <code>.m3u</code> or <code>.pls</code> playlist.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static string ExtractFirstStreamFromPlaylist(string body)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Extracts the first <code>http://</code> or <code>https://</code> stream URL from an M3U or PLS playlist body.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool IsPrivateOrLocalHost(string host)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> when <code>host</code> is localhost, <code>.local</code>, or a private/loopback/link-local IP.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="server-policy-config"><code>ServerPolicyConfig</code></h2>
+				<p class="decl">public sealed class ServerPolicyConfig &middot; Stationeers.MediaKit &middot; src/Security/ServerPolicyConfig.cs</p>
+				<p>Reusable BepInEx configuration and server-synced custom-URL policy store with paired <code>ClientAccessList</code> XML whitelist/blacklist files and RakNet/IPv4/IPv6 IP resolution.</p>
+				<div tabindex="0" role="region" aria-labelledby="server-policy-config-members" class="table-wrapper">
+					<table>
+						<caption id="server-policy-config-members">ServerPolicyConfig Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public ClientAccessList Whitelist { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">XML-backed whitelist for <code>StreamPolicyMode.Whitelist</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ClientAccessList Blacklist { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">XML-backed blacklist for <code>StreamPolicyMode.Blacklist</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string WhitelistFilePath { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Resolved path to the whitelist XML file on disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string BlacklistFilePath { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Resolved path to the blacklist XML file on disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public StreamPolicyMode LocalMode</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Local configured policy mode.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public StreamPolicyMode EffectiveMode</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Effective policy mode (server-authoritative on remote clients).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsFeatureEnabled</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> when the feature is enabled under the active policy.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool CanLocalUserAddCustomUrls</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> when the local user may add custom URLs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool AllowRemoteCustomUrls</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Client-side privacy toggle controlling whether non-preset URLs from peers are opened.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string EffectiveAllowedDomains</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Effective comma-separated allowed domains filter (empty allows any public domain).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string EffectiveBlockedDomains</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Effective comma-separated blocked domains filter.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ServerPolicyConfig(ServerPolicyDescriptor descriptor)</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a server policy config store from a <code>ServerPolicyDescriptor</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Bind(ConfigFile config, Action&lt;string&gt; onWarning = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Binds config entries and loads the subsystem&#39;s whitelist and blacklist XML files.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetLocalMode(StreamPolicyMode mode)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the local configured <code>StreamPolicyMode</code> and persists the BepInEx config.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool SaveWhitelist()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Persists the whitelist XML file to disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool SaveBlacklist()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Persists the blacklist XML file to disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool ReloadAccessLists(bool createIfMissing = false)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Reloads both whitelist and blacklist XML files from disk.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ApplyServerPolicy(StreamPolicyMode mode, string allowedDomains, string blockedDomains)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Applies the server&#39;s active policy on a remote client.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ClearSessionOverrides()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears remote server overrides on world teardown.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsConnectionAllowedCustomUrls(long connectionId)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Evaluates whether <code>connectionId</code> is permitted to set custom URLs on the server.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Reset()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears cached config entry references and loaded access lists on plugin shutdown.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void LoadAccessListPair( ConfigFile config, string pluginGuid, string suffix, ClientAccessList whitelist, ClientAccessList blacklist, Action&lt;string&gt; onWarning = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Ensures and loads a paired whitelist/blacklist XML set beside <code>config</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void LoadAccessListPair( ConfigFile config, string pluginGuid, string suffix, ClientAccessList whitelist, ClientAccessList blacklist, out string whitePath, out string blackPath, Action&lt;string&gt; onWarning = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Ensures and loads a paired whitelist/blacklist XML set beside <code>config</code>, returning both resolved file paths.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void ResolveAccessListPaths( ConfigFile config, string pluginGuid, string suffix, out string whitePath, out string blackPath )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Resolves paired whitelist and blacklist XML file paths. When <code>suffix</code> is null or blank, resolves <code>{pluginGuid}-whitelist.xml</code> / <code>{pluginGuid}-blacklist.xml</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="server-policy-descriptor"><code>ServerPolicyDescriptor</code></h2>
+				<p class="decl">public sealed class ServerPolicyDescriptor &middot; Stationeers.MediaKit &middot; src/Security/ServerPolicyConfig.cs</p>
+				<p>Declarative configuration descriptor for a <code>ServerPolicyConfig</code> streaming subsystem.</p>
+				<div tabindex="0" role="region" aria-labelledby="server-policy-descriptor-members" class="table-wrapper">
+					<table>
+						<caption id="server-policy-descriptor-members">ServerPolicyDescriptor Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string PluginGuid { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">BepInEx plugin GUID used to name whitelist and blacklist XML files.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Section { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">BepInEx configuration section name.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ModeKey { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Config key for the <code>StreamPolicyMode</code> entry.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ModeDescription { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Config description for the mode entry.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string AllowRemoteKey { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Config key for the client-side privacy toggle allowing peer custom URLs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string AllowRemoteDescription { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Config description for the client-side privacy toggle.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string AllowedDomainsDescription { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Config description for the comma-separated domain allowlist.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string BlockedDomainsDescription { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Config description for the comma-separated domain denylist.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string AccessListSuffix { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional filename suffix inserted between <code>PluginGuid</code> and <code>whitelist.xml</code> / <code>blacklist.xml</code>. Leave <code>null</code> or empty to use <code>{PluginGuid}-whitelist.xml</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="stream-policy-mode"><code>StreamPolicyMode</code></h2>
+				<p class="decl">public enum StreamPolicyMode : byte &middot; Stationeers.MediaKit &middot; src/Security/ServerPolicyConfig.cs</p>
+				<p>Server policy modes governing remote media streaming and custom URL permissions.</p>
+				<div tabindex="0" role="region" aria-labelledby="stream-policy-mode-members" class="table-wrapper">
+					<table>
+						<caption id="stream-policy-mode-members">StreamPolicyMode Values</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>Disabled = 0</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Feature completely disabled.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>PresetsOnly = 1</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Built-in presets only; players cannot add custom URLs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Whitelist = 2</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Only Steam IDs / IP ranges in the whitelist XML may set custom URLs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Blacklist = 3</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">All players except those in the blacklist XML may set custom URLs.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers Media Kit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

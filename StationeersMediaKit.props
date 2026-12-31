@@ -1,0 +1,23 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<!--
+		Shared source-package import for Stationeers Media Kit (SSRF-validated URL downloads,
+		XML-backed client access lists, server stream policies, RakNet client IP resolution,
+		admin console commands, content-addressed disk caching, embedded native codec loading,
+		PCM ring buffering, and Passive Speaker acoustics).
+
+		Layered on top of Stationeers Mod Kit.
+
+		Usage in your mod's .csproj:
+			<Import Project="../stationeers-modkit/StationeersModKit.props" />
+			<Import Project="../stationeers-mediakit/StationeersMediaKit.props" />
+	-->
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)src/**/*.cs" LinkBase="StationeersMediaKit" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(StationeersDllDir)' != '' And Exists('$(StationeersDllDir)/Brutal.RakNet.dll')">
+		<Reference Include="Brutal.RakNet">
+			<HintPath>$(StationeersDllDir)/Brutal.RakNet.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+</Project>
